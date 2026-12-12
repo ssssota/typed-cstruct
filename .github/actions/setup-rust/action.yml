@@ -36,7 +36,7 @@ runs:
   using: 'composite'
   steps:
     - name: Setup Rust
-      uses: oxc-project/setup-rust@f78b3964e121f889426634f0eaeeb09fccecac08 # v1.0.6
+      uses: oxc-project/setup-rust@4dc431aba28c370e3e1d46d888304ed8fa0b8682 # v1.0.19
       with:
         components: ${{ inputs.components }}
         tools: ${{ inputs.tools }}
