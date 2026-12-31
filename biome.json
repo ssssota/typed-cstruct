@@ -14,7 +14,8 @@
 			"!**/packages/typed-cstruct/coverage",
 			"!**/packages/generator/index.*",
 			"!**/packages/generator/npm",
-			"!**/target"
+			"!**/target",
+			"!**/*.md"
 		]
 	},
 	"formatter": {
@@ -24,7 +25,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
+			"preset": "recommended",
 			"suspicious": {
 				"noExplicitAny": "info"
 			}

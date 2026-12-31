@@ -8,20 +8,20 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Default enable napi4 feature, see https://nodejs.org/api/n-api.html#node-api-version-matrix
-napi = { version = "2.12.2", default-features = false, features = ["napi4"] }
-napi-derive = "2.12.2"
+napi = { version = "3.18.0", default-features = false, features = ["napi4", "dyn-symbols"] }
+napi-derive = "3.9.0"
 
-syn = { version = "2.0", features = ["parsing", "visit"] }
-bindgen = "0.72"
+syn = { version = "3.0.14", features = ["parsing", "visit"] }
+bindgen = { version = "0.73.2", default-features = false, features = ["logging", "runtime"] }
 
-phf = { version = "0.13", features = ["macros"] }
+phf = { version = "0.14.0", features = ["macros"] }
 
 [build-dependencies]
-napi-build = "2.0.1"
+napi-build = "2.8.0"
 
 [profile.release]
 lto = true
 strip = "symbols"
 
 [dev-dependencies]
-insta = "1.41.1"
+insta = "1.49.0"

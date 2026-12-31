@@ -11,14 +11,22 @@ test("generate", () => {
 	assert.strictEqual(
 		generate([path.resolve(__dirname, "sample.h")]),
 		`import * as __typ from 'typed-cstruct';
-export function foo() {
+export function Angle() {
   return new __typ.Struct()
-    .field('bar', foo__bindgen_ty_1())
+    .field('a', number())
+    .field('b', number())
 }
-export function foo__bindgen_ty_1() {
+export function Color() {
+  return __typ.enumLike(__typ.u32, {
+    BLUE: 2,
+    GREEN: 1,
+    RED: 0,
+  })
+}
+export function Point() {
   return new __typ.Struct()
-    .field('a', __typ.i32())
-    .field('b', __typ.i32())
+    .field('x', number())
+    .field('y', number())
 }
 export function bar() {
   return new __typ.Struct()
@@ -26,29 +34,20 @@ export function bar() {
 }
 export function bar__bindgen_ty_1() {
   return new __typ.Struct()
-    .field('a', __typ.u32())
-    .field('b', __typ.u32())
+    .field('a', __typ.u32)
+    .field('b', __typ.u32)
 }
-export function Point() {
+export function foo() {
   return new __typ.Struct()
-    .field('x', number())
-    .field('y', number())
+    .field('bar', foo__bindgen_ty_1())
 }
-export function Angle() {
+export function foo__bindgen_ty_1() {
   return new __typ.Struct()
-    .field('a', number())
-    .field('b', number())
-}
-export function Color() {
-  return __typ.enumLike({
-    BLUE: 2,
-    RED: 0,
-    GREEN: 1,
-  })
+    .field('a', __typ.i32)
+    .field('b', __typ.i32)
 }
 export function number() {
-  return __typ.f32();
-}
-`,
+  return __typ.f32;
+}`,
 	);
 });

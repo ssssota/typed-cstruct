@@ -1,3 +1,6 @@
 packages:
   - packages/*
   - packages/generator/npm/*
+
+allowBuilds:
+  esbuild@0.25.9: true

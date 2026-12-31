@@ -8,8 +8,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-node
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
       - run: pnpm check
       - run: pnpm build
         working-directory: packages/typed-cstruct
@@ -22,10 +22,10 @@ jobs:
       run:
         working-directory: packages/typed-cstruct
     steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-node
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
       - run: pnpm coverage
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7.2.0
         with:
           files: ./packages/typed-cstruct/coverage/coverage-final.json
           fail_ci_if_error: true
@@ -34,8 +34,9 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-rust
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
+      - uses: oxc-project/setup-rust@v1.0.19
         with:
           components: clippy rustfmt
       - run: cargo fmt --all --check
