@@ -8,7 +8,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'codecov/codecov-action@v7.2.0'
         - 'jdx/mise-action@v5.8.0'
-        - 'oxc-project/setup-rust@v1.0.19'
+        - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/pages.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/deploy-pages@v5.0.1'
@@ -26,7 +26,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'goto-bus-stop/setup-zig@v2.2.1'
         - 'jdx/mise-action@v5.8.0'
-        - 'oxc-project/setup-rust@v1.0.19'
+        - 'swatinem/rust-cache@v2.9.3'
         - 'taiki-e/install-action@v2.91.14'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
@@ -91,24 +91,11 @@ dependencies:
         commit: 'sha1-52c224d3fd1306f28093070a2459b5ad26d3fcf7'
         owner_id: 216188
         repo_id: 738284564
-    'oxc-project/setup-rust@v1.0.19':
-        ref: 'v1.0.19'
-        commit: 'sha1-4dc431aba28c370e3e1d46d888304ed8fa0b8682'
-        owner_id: 149946238
-        repo_id: 806417208
-        uses:
-            - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
-            - 'taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579'
-    'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0':
+    'swatinem/rust-cache@v2.9.3':
         ref: 'v2.9.3'
         commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'
         owner_id: 580492
         repo_id: 298565987
-    'taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579':
-        ref: 'v2.91.0'
-        commit: 'sha1-6b1983e84476c97f6b18dcdbcd440e2c7b9cb579'
-        owner_id: 43724913
-        repo_id: 442947557
     'taiki-e/install-action@v2.91.14':
         ref: 'v2.91.14'
         commit: 'sha1-2e53f2042a857e0917426871cbe3f2a9280eba17'

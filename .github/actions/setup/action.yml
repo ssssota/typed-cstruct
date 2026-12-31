@@ -1,5 +1,5 @@
 name: Setup
-description: Install Node.js, pnpm, and project dependencies using mise.
+description: Install Node.js, pnpm, Rust, and project dependencies using mise.
 runs:
   using: composite
   steps:

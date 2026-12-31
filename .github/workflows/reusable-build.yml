@@ -71,12 +71,10 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - uses: $/.github/actions/setup
-      - name: Setup Rust
-        uses: oxc-project/setup-rust@v1.0.19
+      - uses: swatinem/rust-cache@v2.9.3
         with:
-          cache-key: release-build
-          restore-cache: true
-          save-cache: false
+          shared-key: release-build
+          save-if: false
 
       - name: Rustup Adds Target
         run: rustup target add ${{ matrix.target }}
