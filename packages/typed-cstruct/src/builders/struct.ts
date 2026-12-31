@@ -176,6 +176,7 @@ class Struct<Fields extends Field[] = []> implements ProxyValueBuilder {
 		}
 	}
 }
+
 export { Struct as StructBase };
 
 function paddingToSize(size: number, alignment: number) {

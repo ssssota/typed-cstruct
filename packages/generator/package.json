@@ -15,18 +15,19 @@
 		}
 	},
 	"napi": {
-		"name": "generator",
-		"triples": {
-			"additional": [
-				"aarch64-apple-darwin",
-				"aarch64-unknown-linux-gnu",
-				"aarch64-unknown-linux-musl",
-				"aarch64-pc-windows-msvc",
-				"armv7-unknown-linux-gnueabihf",
-				"x86_64-unknown-linux-musl",
-				"i686-pc-windows-msvc"
-			]
-		}
+		"binaryName": "generator",
+		"targets": [
+			"x86_64-apple-darwin",
+			"aarch64-apple-darwin",
+			"x86_64-pc-windows-msvc",
+			"i686-pc-windows-msvc",
+			"aarch64-pc-windows-msvc",
+			"x86_64-unknown-linux-gnu",
+			"x86_64-unknown-linux-musl",
+			"aarch64-unknown-linux-gnu",
+			"armv7-unknown-linux-gnueabihf",
+			"aarch64-unknown-linux-musl"
+		]
 	},
 	"files": [
 		"index.js",
@@ -40,15 +41,15 @@
 		"url": "git+https://github.com/ssssota/typed-cstruct.git"
 	},
 	"devDependencies": {
-		"@napi-rs/cli": "^2.18.4"
+		"@napi-rs/cli": "^3.13.0"
 	},
 	"engines": {
 		"node": ">= 10"
 	},
 	"scripts": {
-		"artifacts": "napi artifacts",
-		"build": "napi build --platform --release",
-		"build:debug": "napi build --platform",
+		"artifacts": "napi artifacts --output-dir artifacts",
+		"build": "napi build --platform --binary-only --release",
+		"build:debug": "napi build --platform --binary-only",
 		"test": "node --test",
 		"version": "napi version"
 	},
