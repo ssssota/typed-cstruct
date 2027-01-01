@@ -84,7 +84,7 @@ jobs:
         with:
           version: 0.13.0
 
-      - uses: taiki-e/install-action@v2.91.14
+      - uses: taiki-e/install-action@v2.91.15
         if: ${{ contains(matrix.target, 'musl') || contains(matrix.target, 'gnu') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
